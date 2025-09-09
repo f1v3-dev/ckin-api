@@ -1,0 +1,29 @@
+server:
+  port: 7030
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+ckin:
+  profile: api
+  mysql:
+    driver: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ckin-api-dev
+    username: root
+    password: 1234
+    initial-size: 3
+    max-total: 3
+    max-idle: 3
+    min-idle: 3
+    max-wait: 3
+
+

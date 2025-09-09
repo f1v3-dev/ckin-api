@@ -1,0 +1,38 @@
+# MySQL 배치 성능 테스트용 설정 2
+# rewriteBatchedStatement=true, useServerPrepStmts=false
+spring:
+  profiles:
+    active: batch-test-2
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ckin_api_dev?rewriteBatchedStatements=true&useServerPrepStmts=false&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 1234
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50
+
+  task:
+    scheduling:
+      enable: true
+
+logging:
+  level:
+    store.ckin.api.book: DEBUG
+    org.springframework.jdbc: DEBUG
