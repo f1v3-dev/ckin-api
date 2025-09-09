@@ -30,9 +30,6 @@ import store.ckin.api.book.service.BookService;
 import store.ckin.api.category.entity.Category;
 import store.ckin.api.category.exception.CategoryNotFoundException;
 import store.ckin.api.category.repository.CategoryRepository;
-import store.ckin.api.file.entity.File;
-import store.ckin.api.file.repository.FileRepository;
-import store.ckin.api.objectstorage.service.ObjectStorageService;
 import store.ckin.api.tag.entity.Tag;
 import store.ckin.api.tag.exception.TagNotFoundException;
 import store.ckin.api.tag.repository.TagRepository;
@@ -50,8 +47,6 @@ public class BookServiceImpl implements BookService {
     private final AuthorRepository authorRepository;
     private final CategoryRepository categoryRepository;
     private final TagRepository tagRepository;
-    private final ObjectStorageService objectStorageService;
-    private final FileRepository fileRepository;
 
     private static final String FILE_CATEGORY = "book";
 
@@ -144,14 +139,7 @@ public class BookServiceImpl implements BookService {
             book.getTags().add(bookTag);
         }
 
-        // Book 엔티티 저장 (연관된 BookAuthor 엔티티들도 함께 저장됨)
         bookRepository.save(book);
-        File uploadFile = objectStorageService.saveFile(file, FILE_CATEGORY);
-        File storeFile = uploadFile.toBuilder()
-                .book(book)
-                .build();
-        fileRepository.save(storeFile);
-
     }
 
     /**
@@ -196,13 +184,6 @@ public class BookServiceImpl implements BookService {
         Book book = bookRepository.findById(bookId)
                 .orElseThrow(BookNotFoundException::new);
 
-        File thumbnailFile = book.getThumbnail();
-        File uploadFile = objectStorageService.saveFile(file, FILE_CATEGORY);
-
-        thumbnailFile.toBuilder()
-                .fileOriginName(uploadFile.getFileOriginName())
-                .fileUrl(uploadFile.getFileUrl())
-                .build();
     }
 
 

@@ -21,9 +21,8 @@ public interface ReviewService {
      * 리뷰 업로드를 구현하는 메소드 입니다.
      *
      * @param createRequestDto 도서 아이디, 리뷰 점수, 리뷰 코멘트를 담고 있는 DTO 입니다.
-     * @param imageList        리뷰의 이미지 리스트를 담고 있는 MultipartFile 리스트 입니다.
      */
-    void postReview(ReviewCreateRequestDto createRequestDto, List<MultipartFile> imageList);
+    void postReview(ReviewCreateRequestDto createRequestDto);
 
     /**
      * 도서 아이디로 해당되는 리뷰 목록을 반환하는 메소드 입니다.

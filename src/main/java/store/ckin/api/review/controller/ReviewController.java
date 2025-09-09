@@ -1,7 +1,5 @@
 package store.ckin.api.review.controller;
 
-import java.util.List;
-import javax.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -9,20 +7,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.*;
 import store.ckin.api.review.dto.request.ReviewCreateRequestDto;
 import store.ckin.api.review.dto.request.ReviewUpdateRequestDto;
 import store.ckin.api.review.dto.response.MyPageReviewResponseDto;
 import store.ckin.api.review.dto.response.ReviewResponseDto;
 import store.ckin.api.review.facade.ReviewFacade;
+
+import javax.validation.Valid;
 
 /**
  * ReviewController 클래스.
@@ -43,15 +35,11 @@ public class ReviewController {
      * 리뷰 업로드를 구현하는 메소드 입니다.
      *
      * @param createRequestDto 도서 아이디, 리뷰 점수, 리뷰 코멘트를 담고 있는 DTO 입니다.
-     * @param imageList        리뷰의 이미지 리스트를 담고 있는 MultipartFile 리스트 입니다.
      */
     @PostMapping("/review")
-    public ResponseEntity<Void> postReview(@RequestPart @Valid ReviewCreateRequestDto createRequestDto,
-                                           @RequestPart(value = "imageList", required = false)
-                                           List<MultipartFile> imageList) {
+    public ResponseEntity<Void> postReview(@RequestPart @Valid ReviewCreateRequestDto createRequestDto) {
 
-        reviewFacade.postReview(createRequestDto, imageList);
-
+        reviewFacade.postReview(createRequestDto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
